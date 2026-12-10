@@ -605,7 +605,9 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    // Start the fade just before the card reaches the screen, so it is
+    // already visible on arrival instead of showing an empty frame.
+    }, { threshold: 0, rootMargin: '0px 0px 5% 0px' });
     items.forEach(el => io.observe(el));
     setReady();
   })();
@@ -995,10 +997,15 @@ document.addEventListener('DOMContentLoaded', () => {
             sectionObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      // Begin the fade slightly before a section reaches the screen, so the
+      // content is already showing when it arrives.
+      }, { threshold: 0, rootMargin: '0px 0px 10% 0px' });
 
       sections.forEach((section, idx) => {
-        if (idx === 0) {
+        // The first section, and any section already on screen at load
+        // (e.g. a direct link to /#services or a reload mid-page), is shown
+        // straight away rather than starting hidden.
+        if (idx === 0 || section.getBoundingClientRect().top < window.innerHeight) {
           section.classList.add('section-in-view');
           return;
         }

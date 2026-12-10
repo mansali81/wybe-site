@@ -75,7 +75,7 @@
 
       ScrollTrigger.create({
         trigger: scene,
-        start: 'top 60%',
+        start: 'top 85%',
         end: 'bottom 40%',
         onEnter:      () => tl.play(),
         onEnterBack:  () => tl.play(),

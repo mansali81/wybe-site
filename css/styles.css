@@ -403,6 +403,17 @@ h1[class*='tracking-widest'][class*='uppercase'] {
   margin-top: 8px;
 }
 
+/* Laptop/desktop menu: the main links sit in the header at the top of
+   the page. Once the visitor scrolls, they give way to the burger (as the
+   logo already does) so white text never lands on top of page content. */
+.wybe-desktop-links { display: none; }
+@media (min-width: 1024px) {
+  .wybe-desktop-links { display: flex; align-items: center; gap: 32px; margin-top: 10px; }
+  .wybe-header:not(.is-scrolled) .wybe-hamburger { display: none; }
+  .wybe-header:not(.is-scrolled) .wybe-mobile-menu { display: none; }
+  .wybe-header.is-scrolled .wybe-desktop-links { display: none; }
+}
+
 /* Hamburger — three bars, morphs to X when [aria-expanded="true"] */
 .wybe-hamburger {
   display: inline-flex;
