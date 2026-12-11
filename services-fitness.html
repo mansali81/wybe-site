@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=1a982767">
+  <link rel="stylesheet" href="/css/styles.css?v=a2f32693">
   <style>
     body { background-color: #1E1E1E; color: #FFFFFF; }
   </style>
@@ -232,6 +232,12 @@
               <div>
                 <label for="fc-goal" class="wybe-label">Goal / What You Want to Work On<span class="wybe-field-req" aria-hidden="true">*</span></label>
                 <textarea id="fc-goal" name="goal" required rows="4" placeholder="Tell Mansoor where you are now and what you are working towards." class="border border-cream/20 px-4 py-3 font-sans text-sm w-full focus:outline-none focus:border-charcoal/60 placeholder:text-cream/30 resize-none"></textarea>
+              </div>
+              <div class="calc-consent-row wybe-form-consent">
+                <label for="fc-consent">
+                  <input type="checkbox" id="fc-consent" name="consent" value="yes" required>
+                  <span class="calc-consent-text">I agree to WYBE using these details to reply to my enquiry, as described in the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.<span class="wybe-field-req" aria-hidden="true">*</span></span>
+                </label>
               </div>
               <button type="submit" class="w-full bg-burgundy text-charcoal font-sans text-sm tracking-widest uppercase py-4 hover:bg-burgundy-dark transition-colors">Send Enquiry</button>
             </form>

@@ -4390,3 +4390,7 @@ li.service-tier.service-tier--info,
   #waitlist-form { display: flex; flex-direction: column; gap: 4px; }
   #waitlist-form > * { margin-top: 0; }
 }
+
+/* Consent tick-boxes on the enquiry, contact and waitlist forms reuse the
+   calculator's consent row. */
+.wybe-form-consent { margin: 2px 0 4px; text-align: left; }
