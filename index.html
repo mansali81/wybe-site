@@ -91,7 +91,7 @@
         imagesrcset="/images/hero-1280.webp 1280w, /images/hero-1920.webp 1920w, /images/Hero.webp 2592w"
         imagesizes="100vw" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=a2f32693">
+  <link rel="stylesheet" href="/css/styles.css?v=eb4c8d87">
 
   <!-- Site-level background + stacking. Type is defined in css/styles.css
        via the --font-header / --font-subhead / --font-body variables. -->
@@ -901,6 +901,12 @@
             <label for="ucalc-consent">
               <input type="checkbox" id="ucalc-consent" name="consent" value="yes" required>
               <span class="calc-consent-text">I agree to WYBE processing my body measurements to send my results, as described in the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.<span class="wybe-field-req" aria-hidden="true">*</span></span>
+            </label>
+          </div>
+          <div class="wybe-input-row--full calc-consent-row calc-consent-row--optin">
+            <label for="ucalc-optin">
+              <input type="checkbox" id="ucalc-optin" name="marketing" value="yes">
+              <span class="calc-consent-text">Optional: send me WYBE&rsquo;s 5 training and nutrition emails.</span>
             </label>
           </div>
 
@@ -2467,6 +2473,24 @@
           });
           const json = await res.json().catch(function () { return {}; });
           if (!res.ok || !json.ok) throw new Error(json.error || 'Request failed');
+          // Optional 5-email opt-in. The Apps Script drops any request with a
+          // field it does not know, so the opt-in goes to the WYBE inbox via
+          // Web3Forms instead. Never blocks or fails the report itself.
+          const optinEl = document.getElementById('ucalc-optin');
+          if (optinEl && optinEl.checked) {
+            fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                access_key: '9dd51d8a-998b-4b71-bda2-fd22eb6a752a',
+                subject: 'WYBE, 5-Email Opt-in (Calculator)',
+                name: name,
+                email: email,
+                marketing: 'yes',
+              }),
+              keepalive: true,
+            }).catch(function () {});
+          }
           // Reset widget — Turnstile tokens are single-use
           if (tsWidget && window.turnstile) window.turnstile.reset(tsWidget);
           setSending(false);

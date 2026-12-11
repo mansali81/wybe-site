@@ -4394,3 +4394,5 @@ li.service-tier.service-tier--info,
 /* Consent tick-boxes on the enquiry, contact and waitlist forms reuse the
    calculator's consent row. */
 .wybe-form-consent { margin: 2px 0 4px; text-align: left; }
+/* Optional opt-in sits tight to the calculator consent above it. */
+.calc-consent-row--optin { margin-top: -6px; }

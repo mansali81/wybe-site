@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=a2f32693">
+  <link rel="stylesheet" href="/css/styles.css?v=eb4c8d87">
   <style>
     body { background-color: #1E1E1E; color: #FFFFFF; }
   </style>
@@ -108,31 +108,117 @@
     </nav>
   </header>
 
-  <!-- HEADER -->
-  <section class="bg-charcoal pt-16">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-sans text-xs tracking-widest uppercase text-cream/50 mb-6">
-        <a href="services.html" class="hover:text-white transition-colors">Services</a> &nbsp;/&nbsp; Exclusive &middot; UAE
-      </p>
-      <h1 class="font-heading text-4xl md:text-6xl font-black text-white mb-6">Personal Training (1 on 1)</h1>
-      <div class="w-12 h-px bg-burgundy mb-6"></div>
-      <p class="font-sans font-semibold text-base md:text-lg text-white/70 max-w-2xl leading-relaxed">
-        For those who require absolute discretion, complete personalisation, and a trainer who is fully invested in their outcome.
-      </p>
+  <!-- HEADER: homepage About layout (photo, orange stat badges, text) -->
+  <section class="relative text-white overflow-hidden" style="padding:56px 0 72px">
+    <div class="relative max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
+      <figure class="md:col-span-6 relative m-0">
+        <img src="/images/Treadmill.webp" alt="Mansoor training in the gym" width="1688" height="2528" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:60% 22%">
+        <div class="about-metrics" aria-hidden="true">
+          <div class="stat-badge stat-badge--sm">
+            <p class="stat-badge__number">3</p>
+            <p class="stat-badge__label">Clients<br>at a time</p>
+          </div>
+          <div class="stat-badge stat-badge--sm">
+            <p class="stat-badge__number">12</p>
+            <p class="stat-badge__label">Sessions<br>a month</p>
+          </div>
+          <div class="stat-badge stat-badge--sm">
+            <p class="stat-badge__number">25+</p>
+            <p class="stat-badge__label">Years<br>Coaching</p>
+          </div>
+          <div class="stat-badge stat-badge--sm">
+            <p class="stat-badge__number">Lvl 4</p>
+            <p class="stat-badge__label">UAE<br>REPs</p>
+          </div>
+        </div>
+      </figure>
+      <div class="md:col-span-6 relative z-10 about-text-col">
+        <p class="font-sans text-xs tracking-widest uppercase text-burgundy mb-4">By Application Only &middot; UAE</p>
+        <h1 class="font-heading text-3xl md:text-4xl font-black text-white leading-tight mb-4">Personal Training (1 on 1)</h1>
+        <div class="w-12 h-px bg-burgundy mb-5"></div>
+        <p class="font-sans text-base text-white/85 leading-relaxed mb-4">
+          For those who require absolute discretion, complete personalisation, and a trainer who is fully invested in their outcome.
+        </p>
+        <p class="font-sans text-base text-white/85 leading-relaxed mb-8">
+          Every element of the programme, from session design to nutrition support, is built from scratch around the client. No standard templates, no shared attention.
+        </p>
+        <button type="button" data-apply-now class="inline-block bg-burgundy text-charcoal font-sans text-xs tracking-widest uppercase px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors">Apply Now</button>
+      </div>
     </div>
   </section>
 
-  <!-- BY APPLICATION ONLY -->
+  <!-- INCLUDED: homepage white service cards -->
+  <section class="relative" style="padding:24px 0 96px">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="sr-only">What is included</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 items-stretch">
+        <article class="service-card" style="padding-bottom:22px">
+          <h3 class="service-card__title">Your Training</h3>
+          <p class="service-card__hint">1-on-1 &middot; UAE only</p>
+          <div class="service-card__pt-box" style="flex:1">
+            <ul class="service-pt-list">
+              <li>12 sessions per month</li>
+              <li>Mobility, warm-up, core workout, cool-down and stretches in every session</li>
+              <li>No rigid 60-minute cap</li>
+              <li>Small equipment brought to you when needed</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card" style="padding-bottom:22px">
+          <h3 class="service-card__title">Your Nutrition</h3>
+          <p class="service-card__hint">Included</p>
+          <div class="service-card__pt-box" style="flex:1">
+            <ul class="service-pt-list">
+              <li>Nutrition consultation, in person</li>
+              <li>No extra charge for active clients</li>
+              <li>Built around your training</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card" style="padding-bottom:22px">
+          <h3 class="service-card__title">Your Place</h3>
+          <p class="service-card__hint">3 selected clients</p>
+          <div class="service-card__pt-box" style="flex:1">
+            <ul class="service-pt-list">
+              <li>Roster capped per month</li>
+              <li>Paid monthly in advance</li>
+              <li>Sessions valid for 30 days</li>
+              <li>Free rescheduling with more than 24 hours&rsquo; notice</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: plan-page step grid -->
   <section class="bg-white/[0.035] py-24">
-    <div class="max-w-3xl mx-auto px-6">
-      <p class="font-sans text-xs tracking-widest uppercase text-cream/50 mb-4">By Application Only</p>
-      <div class="w-8 h-px bg-burgundy mb-6"></div>
-      <p class="font-sans text-sm text-cream/70 leading-relaxed mb-6">
-        Private training in the UAE is by application only and limited to a maximum of 3 clients at any one time. Every element of the programme, from session design to nutrition support, is built from scratch around the client.
-      </p>
-      <p class="font-sans text-sm text-cream/70 leading-relaxed">
-        No standard templates, no shared attention.
-      </p>
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 max-w-2xl">
+        <p class="font-sans text-xs tracking-widest uppercase text-cream/50 mb-4">How It Works</p>
+        <div class="w-8 h-px bg-burgundy mb-6"></div>
+        <h2 class="font-heading text-3xl font-black text-cream mb-6">From application to first session</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-cream/15 bg-transparent">
+        <div class="p-8 border-b md:border-b-0 md:border-r border-cream/15">
+          <p class="font-sans text-xs tracking-widest uppercase text-burgundy mb-3">Step 01</p>
+          <div class="w-6 h-px bg-burgundy mb-4"></div>
+          <p class="font-heading text-lg font-semibold text-cream mb-2">Apply</p>
+          <p class="font-sans text-sm text-cream/60 leading-relaxed">Send a short application with your goals, your city and how you prefer to be contacted.</p>
+        </div>
+        <div class="p-8 border-b md:border-b-0 md:border-r border-cream/15">
+          <p class="font-sans text-xs tracking-widest uppercase text-burgundy mb-3">Step 02</p>
+          <div class="w-6 h-px bg-burgundy mb-4"></div>
+          <p class="font-heading text-lg font-semibold text-cream mb-2">Speak with Mansoor</p>
+          <p class="font-sans text-sm text-cream/60 leading-relaxed">Mansoor reviews your application and contacts you by email, phone or WhatsApp, whichever you chose.</p>
+        </div>
+        <div class="p-8">
+          <p class="font-sans text-xs tracking-widest uppercase text-burgundy mb-3">Step 03</p>
+          <div class="w-6 h-px bg-burgundy mb-4"></div>
+          <p class="font-heading text-lg font-semibold text-cream mb-2">Start training</p>
+          <p class="font-sans text-sm text-cream/60 leading-relaxed">Your programme is written from scratch, and your 12 sessions for the month begin.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -222,7 +308,7 @@
       <p class="font-sans text-sm text-cream/70 max-w-lg mx-auto leading-relaxed mb-8">
         A maximum of 3 clients at any one time, every programme written from scratch, complete discretion. If that is the level of attention you want, apply below.
       </p>
-      <button type="button" data-apply-now class="inline-block bg-burgundy text-charcoal font-sans text-sm tracking-widest uppercase px-10 py-4 hover:bg-burgundy-dark transition-colors">Apply Now</button>
+      <button type="button" data-apply-now class="inline-block bg-burgundy text-charcoal font-sans text-xs tracking-widest uppercase px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors">Apply Now</button>
     </div>
   </section>
 
