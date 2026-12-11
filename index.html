@@ -2374,25 +2374,23 @@
           }
         }
         // ── BFP (Navy circumference) ──
-        // Formula constants are calibrated for inches; convert cm inputs before use.
-        // h/neck/waist/hip (cm) are kept unchanged for BMI, IBW, and TDEE.
+        // The 495/(...) - 450 constants are the METRIC version: every length goes
+        // in as centimetres. Do not convert to inches (that understated body fat
+        // by about 6 points for men and over 20 for women). The inch version is a
+        // different equation: 86.010*log10(waist-neck) - 70.041*log10(height) + 36.76.
         const bfpOK = gender && neck && waist && (!isFemale || hip);
         if (bfpOK) {
-          const heightIn = h    / 2.54;
-          const neckIn   = neck / 2.54;
-          const waistIn  = waist / 2.54;
-          const hipIn    = hip  ? hip / 2.54 : null;
           let bfp;
           if (isFemale) {
-            const diff = waistIn + hipIn - neckIn;
+            const diff = waist + hip - neck;
             if (diff > 0) {
-              const denom = 1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(heightIn);
+              const denom = 1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(h);
               bfp = 495 / denom - 450;
             }
           } else {
-            const diff = waistIn - neckIn;
+            const diff = waist - neck;
             if (diff > 0) {
-              const denom = 1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(heightIn);
+              const denom = 1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(h);
               bfp = 495 / denom - 450;
             }
           }
